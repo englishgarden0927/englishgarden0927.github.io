@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>オンライン英会話受講履歴_N（November 2026）</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fa;
+      --bg-card: #ffffff;
+      --border-color: #d8e1eb;
+      --text-main: #1f2937;
+      --text-muted: #5b6878;
+      --accent: #1d6fa5;
+      --accent-soft: #e8f3fa;
+      --verb-bg: #e6f4ea;
+      --verb-border: #34a853;
+      --verb-text: #135e29;
+      --adj-bg: #fef7e0;
+      --adj-border: #f9ab00;
+      --adj-text: #7a5200;
+      --selected-outline: #1d6fa5;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1540px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    h1.page-title {
+      margin: 0 0 6px 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .tags {
+      margin: 0 0 18px 0;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sample-verb {
+      background: var(--verb-bg);
+      border-bottom: 2px solid var(--verb-border);
+      color: var(--verb-text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .sample-adj {
+      background: var(--adj-bg);
+      border-bottom: 2px solid var(--adj-border);
+      color: var(--adj-text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .bulk-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .bulk-btn {
+      border: 1px solid var(--accent);
+      background: #ffffff;
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bulk-btn:hover {
+      background: var(--accent-soft);
+    }
+    .category-heading {
+      margin: 12px 0 10px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1280px;
+      font-size: 0.9rem;
+    }
+    table.history-table thead th {
+      background: #e6f2f8;
+      color: #0f2942;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 2px solid #b8d4e6;
+      border-right: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    table.history-table thead th:last-child {
+      border-right: none;
+    }
+    table.history-table tbody td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+    table.history-table tbody td:last-child {
+      border-right: none;
+    }
+    table.history-table tbody tr:nth-child(even) {
+      background: #fbfdff;
+    }
+    .col-course {
+      width: 175px;
+    }
+    .course-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .lesson-name {
+      font-weight: 600;
+    }
+    .col-dt {
+      width: 130px;
+      white-space: nowrap;
+    }
+    .col-att {
+      width: 82px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .att-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .att-present {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .att-absent {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .col-teacher {
+      width: 85px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .col-eval {
+      width: 68px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .col-comment {
+      width: 340px;
+      white-space: pre-line;
+    }
+    .vocab-word {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 2px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .vocab-word[data-pos="動詞"] {
+      background-color: var(--verb-bg);
+      border-bottom: 2px solid var(--verb-border);
+      color: var(--verb-text);
+    }
+    .vocab-word[data-pos="形容詞"] {
+      background-color: var(--adj-bg);
+      border-bottom: 2px solid var(--adj-border);
+      color: var(--adj-text);
+    }
+    .vocab-word:hover,
+    .vocab-word:focus-visible {
+      filter: brightness(0.96);
+      outline: 2px solid var(--selected-outline);
+      outline-offset: 1px;
+    }
+    .vocab-word.is-selected {
+      box-shadow: 0 0 0 2px var(--selected-outline);
+      font-weight: 700;
+    }
+    .col-word-ja {
+      width: 210px;
+      background-color: #f8fbff;
+    }
+    .word-placeholder {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .word-detail-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .word-detail-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .word-selected-en {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #0f172a;
+    }
+    .word-pos-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .word-pos-tag.pos-動詞 {
+      background: var(--verb-bg);
+      color: var(--verb-text);
+      border: 1px solid var(--verb-border);
+    }
+    .word-pos-tag.pos-形容詞 {
+      background: var(--adj-bg);
+      color: var(--adj-text);
+      border: 1px solid var(--adj-border);
+    }
+    .word-ja-meaning {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .col-ja-comment {
+      width: 250px;
+    }
+    .toggle-ja-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .toggle-ja-btn:hover {
+      background: #155885;
+    }
+    .ja-comment-text {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border-radius: 6px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="page-title">オンライン英会話受講履歴_N（November 2026）</h1>
+    <p class="tags">#受講履歴 #N</p>
+
+    <div class="legend-bar">
+      <div class="legend-items">
+        <span class="legend-chip"><span class="sample-verb">動詞</span>＝緑色下線</span>
+        <span class="legend-chip"><span class="sample-adj">形容詞</span>＝黄色下線</span>
+        <span>コメント内の語をクリック（または Enter / Space）すると、その行の「単語訳」欄に意味が表示されます。</span>
+      </div>
+      <div class="bulk-actions">
+        <button type="button" class="bulk-btn" id="showAllJaBtn">日本語訳をすべて表示</button>
+        <button type="button" class="bulk-btn" id="hideAllJaBtn">日本語訳をすべて隠す</button>
+      </div>
+    </div>
+
+    <h2 class="category-heading">【英会話】</h2>
+    <div class="table-wrap">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>レッスン名</th>
+            <th>予約日時</th>
+            <th>出欠</th>
+            <th>講師</th>
+            <th>評価</th>
+            <th>講師コメント</th>
+            <th>単語訳</th>
+            <th>講師コメント（日本語訳）</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr data-row-index="0">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson3<br>How are you?</div>
+          </td>
+          <td class="col-dt">2026/11/22(日)<br>19:00-19:10</td>
+          <td class="col-att"><span class="att-badge att-absent">欠席</span></td>
+          <td class="col-teacher">SEL</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Good <span class="vocab-word" data-pos="形容詞" data-ja="晴れた／良い" tabindex="0">day</span>! We <span class="vocab-word" data-pos="動詞" data-ja="〜できなかった（could notの短縮形）" tabindex="0">couldn&#x27;t</span><span class="vocab-word" data-pos="動詞" data-ja="進める／行う" tabindex="0">proceed</span> with the lesson today because you <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">were</span><span class="vocab-word" data-pos="形容詞" data-ja="欠席している／不在の" tabindex="0">absent</span>. Hopefully, everything <span class="vocab-word" data-pos="動詞" data-ja="〜である（be動詞の現在形）" tabindex="0">is</span><span class="vocab-word" data-pos="形容詞" data-ja="大丈夫な／問題ない" tabindex="0">okay</span>. <span class="vocab-word" data-pos="動詞" data-ja="過ごす／持つ" tabindex="0">Have</span> a <span class="vocab-word" data-pos="形容詞" data-ja="素敵な／良い" tabindex="0">nice</span> day! <span class="vocab-word" data-pos="動詞" data-ja="会う／見る" tabindex="0">See</span> you <span class="vocab-word" data-pos="形容詞" data-ja="次の" tabindex="0">next</span> time.</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！本日は欠席されたため、レッスンを進めることができませんでした。どうかご無事でありますように。素敵な一日をお過ごしください！また次回お会いしましょう。</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="1">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson3<br>How are you?</div>
+          </td>
+          <td class="col-dt">2026/11/22(日)<br>20:45-20:55</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">BEL</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Hello. I <span class="vocab-word" data-pos="動詞" data-ja="感じた（feelの過去形）" tabindex="0">felt</span> <span class="vocab-word" data-pos="形容詞" data-ja="本当に／とても（副詞的用法・強調）" tabindex="0">really</span><span class="vocab-word" data-pos="形容詞" data-ja="残念に思う／申し訳ない" tabindex="0">sorry</span> because we <span class="vocab-word" data-pos="動詞" data-ja="〜ではなかった（were notの短縮形）" tabindex="0">weren&#x27;t</span><span class="vocab-word" data-pos="形容詞" data-ja="〜できる（be able toで「〜できる」）" tabindex="0">able</span> to <span class="vocab-word" data-pos="動詞" data-ja="行う／持つ" tabindex="0">have</span> a class today <span class="vocab-word" data-pos="形容詞" data-ja="〜が原因の（due toで「〜のために」）" tabindex="0">due</span> to some reasons. I <span class="vocab-word" data-pos="動詞" data-ja="望む／願う" tabindex="0">hope</span> to <span class="vocab-word" data-pos="動詞" data-ja="会う／見る" tabindex="0">see</span> you <span class="vocab-word" data-pos="形容詞" data-ja="次の" tabindex="0">next</span> time!</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは。いくつかの理由により本日クラスを行うことができず、本当に残念でした。次回お会いできるのを楽しみにしています！</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="2">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson3<br>How are you?</div>
+          </td>
+          <td class="col-dt">2026/11/23(月)<br>20:15-20:25</td>
+          <td class="col-att"><span class="att-badge att-absent">欠席</span></td>
+          <td class="col-teacher">GAD</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Good <span class="vocab-word" data-pos="形容詞" data-ja="良い／晴れた" tabindex="0">day</span>! We <span class="vocab-word" data-pos="動詞" data-ja="〜できなかった（were notの短縮形）" tabindex="0">weren&#x27;t</span><span class="vocab-word" data-pos="形容詞" data-ja="〜できる" tabindex="0">able</span> to <span class="vocab-word" data-pos="動詞" data-ja="進める／行う" tabindex="0">proceed</span> with the lesson today because you <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">were</span><span class="vocab-word" data-pos="形容詞" data-ja="欠席の／不在の" tabindex="0">absent</span>. Hopefully, everything <span class="vocab-word" data-pos="動詞" data-ja="〜である" tabindex="0">is</span><span class="vocab-word" data-pos="形容詞" data-ja="大丈夫な／問題ない" tabindex="0">okay</span>.
+<span class="vocab-word" data-pos="動詞" data-ja="過ごす／持つ" tabindex="0">Have</span> a <span class="vocab-word" data-pos="形容詞" data-ja="素敵な／良い" tabindex="0">nice</span> day! <span class="vocab-word" data-pos="動詞" data-ja="会う／見る" tabindex="0">See</span> you <span class="vocab-word" data-pos="形容詞" data-ja="次の" tabindex="0">next</span> time.</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！本日は欠席されたため、レッスンを進めることができませんでした。どうかご無事でありますように。<br>素敵な一日をお過ごしください！また次回お会いしましょう。</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="3">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson3<br>How are you?</div>
+          </td>
+          <td class="col-dt">2026/11/24(火)<br>17:30-17:40</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">SOR</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Hello! <span class="vocab-word" data-pos="動詞" data-ja="感謝する／お礼を言う" tabindex="0">Thank</span> you for <span class="vocab-word" data-pos="動詞" data-ja="〜であること／いること" tabindex="0">being</span> so <span class="vocab-word" data-pos="形容詞" data-ja="熱心に取り組んでいる／夢中になった" tabindex="0">engaged</span> in today&#x27;s lesson. I <span class="vocab-word" data-pos="動詞" data-ja="楽しんだ（enjoyの過去形）" tabindex="0">enjoyed</span><span class="vocab-word" data-pos="動詞" data-ja="聞くこと（hearの動名詞）" tabindex="0">hearing</span> your thoughts and <span class="vocab-word" data-pos="動詞" data-ja="見ること（seeの動名詞）" tabindex="0">seeing</span> you <span class="vocab-word" data-pos="動詞" data-ja="参加する" tabindex="0">participate</span> in our activities. Your willingness to <span class="vocab-word" data-pos="動詞" data-ja="学ぶ" tabindex="0">learn</span><span class="vocab-word" data-pos="動詞" data-ja="〜にする／生み出す" tabindex="0">makes</span> each class <span class="vocab-word" data-pos="形容詞" data-ja="意義深い／有意義な" tabindex="0">meaningful</span>. <span class="vocab-word" data-pos="動詞" data-ja="保つ／続ける" tabindex="0">Keep</span> that <span class="vocab-word" data-pos="形容詞" data-ja="前向きな／積極的な" tabindex="0">positive</span> attitude and <span class="vocab-word" data-pos="動詞" data-ja="続ける" tabindex="0">continue</span><span class="vocab-word" data-pos="動詞" data-ja="すること（doの動名詞）" tabindex="0">doing</span> your <span class="vocab-word" data-pos="形容詞" data-ja="最善の／最高の" tabindex="0">best</span>. <span class="vocab-word" data-pos="形容詞" data-ja="素晴らしい／立派な" tabindex="0">Great</span> job today!</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！今日のレッスンにとても熱心に取り組んでくださりありがとうございます。あなたの考えを聞いたり、アクティビティに参加している姿を見たりできて楽しかったです。学ぶ意欲が一つひとつの授業を有意義なものにしています。その前向きな姿勢を保ち続け、ベストを尽くしてください。今日は本当によく頑張りました！</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="4">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson4<br>This is my brother.</div>
+          </td>
+          <td class="col-dt">2026/11/25(水)<br>19:00-19:10</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">QUI</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Hello, Nozomi! You <span class="vocab-word" data-pos="動詞" data-ja="した／成し遂げた（doの過去形）" tabindex="0">did</span> an <span class="vocab-word" data-pos="形容詞" data-ja="驚くほど素晴らしい／すごい" tabindex="0">amazing</span> job in class today! I <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">was</span> so <span class="vocab-word" data-pos="形容詞" data-ja="誇りに思う／誇らしい" tabindex="0">proud</span> to <span class="vocab-word" data-pos="動詞" data-ja="見る／分かる" tabindex="0">see</span> how <span class="vocab-word" data-pos="形容詞" data-ja="賢い／利口な" tabindex="0">smart</span> you <span class="vocab-word" data-pos="動詞" data-ja="〜である（be動詞の現在形）" tabindex="0">are</span> and how quickly you <span class="vocab-word" data-pos="動詞" data-ja="理解した（understandの過去形）" tabindex="0">understood</span> everything we <span class="vocab-word" data-pos="動詞" data-ja="練習した（practiceの過去形）" tabindex="0">practiced</span>. You <span class="vocab-word" data-pos="動詞" data-ja="聞いた／耳を傾けた（listenの過去形）" tabindex="0">listened</span> so carefully and <span class="vocab-word" data-pos="動詞" data-ja="与えた／注いだ（giveの過去形）" tabindex="0">gave</span> your <span class="vocab-word" data-pos="形容詞" data-ja="絶対的な／完全な" tabindex="0">absolute</span><span class="vocab-word" data-pos="形容詞" data-ja="最善の／最高の" tabindex="0">best</span> effort throughout our lesson. <span class="vocab-word" data-pos="動詞" data-ja="保つ／続ける" tabindex="0">Keep</span> up the <span class="vocab-word" data-pos="形容詞" data-ja="素晴らしい／見事な" tabindex="0">wonderful</span> work!</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは、のぞみさん！今日の授業では本当に素晴らしい頑張りでした！あなたがどれほど賢く、練習したことをどれほど素早く理解したかを見て、とても誇らしく思いました。レッスンを通してとても注意深く聞き、精一杯努力してくれましたね。その素晴らしい調子を続けてください！</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="5">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson5<br>Is this a library?</div>
+          </td>
+          <td class="col-dt">2026/11/26(木)<br>07:30-07:40</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">ROM</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Hello! <span class="vocab-word" data-pos="動詞" data-ja="感謝する" tabindex="0">Thank</span> you so much for <span class="vocab-word" data-pos="動詞" data-ja="出席すること（attendの動名詞）" tabindex="0">attending</span> today&#x27;s class! You <span class="vocab-word" data-pos="動詞" data-ja="した（doの過去形）" tabindex="0">did</span> a <span class="vocab-word" data-pos="形容詞" data-ja="素晴らしい／立派な" tabindex="0">great</span> job <span class="vocab-word" data-pos="動詞" data-ja="読むこと（readの動名詞）" tabindex="0">reading</span> the <span class="vocab-word" data-pos="形容詞" data-ja="目標となる／対象の" tabindex="0">target</span> sentences and <span class="vocab-word" data-pos="動詞" data-ja="見分けること／特定すること（identifyの動名詞）" tabindex="0">identifying</span> <span class="vocab-word" data-pos="形容詞" data-ja="さまざまな／異なる" tabindex="0">different</span> places in the community. You <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">were</span> also <span class="vocab-word" data-pos="形容詞" data-ja="とても／非常に" tabindex="0">very</span><span class="vocab-word" data-pos="形容詞" data-ja="上手な／得意な" tabindex="0">good</span> at <span class="vocab-word" data-pos="動詞" data-ja="結びつけること／合わせる（matchの動名詞）" tabindex="0">matching</span> the words with their <span class="vocab-word" data-pos="形容詞" data-ja="対応する／一致する" tabindex="0">corresponding</span> pictures, <span class="vocab-word" data-pos="動詞" data-ja="作ること／組み立てる（formの動名詞）" tabindex="0">forming</span> questions, and <span class="vocab-word" data-pos="動詞" data-ja="与えること／提示する（provideの動名詞）" tabindex="0">providing</span> <span class="vocab-word" data-pos="形容詞" data-ja="適切な" tabindex="0">appropriate</span><span class="vocab-word" data-pos="形容詞" data-ja="肯定の" tabindex="0">affirmative</span> and <span class="vocab-word" data-pos="形容詞" data-ja="否定の" tabindex="0">negative</span> answers. I <span class="vocab-word" data-pos="動詞" data-ja="高く評価する／感謝する" tabindex="0">appreciate</span> how attentively you <span class="vocab-word" data-pos="動詞" data-ja="聞いた（listenの過去形）" tabindex="0">listened</span> and correctly <span class="vocab-word" data-pos="動詞" data-ja="選んだ（selectの過去形）" tabindex="0">selected</span> the sentences that <span class="vocab-word" data-pos="動詞" data-ja="一致した／合っていた（matchの過去形）" tabindex="0">matched</span> the illustrations. <span class="vocab-word" data-pos="動詞" data-ja="続ける" tabindex="0">Keep</span><span class="vocab-word" data-pos="動詞" data-ja="練習すること（practiceの動名詞）" tabindex="0">practicing</span> your pronunciation and sentence construction to <span class="vocab-word" data-pos="動詞" data-ja="向上させる／上達させる" tabindex="0">improve</span> your English skills.
+Words to <span class="vocab-word" data-pos="動詞" data-ja="練習する" tabindex="0">practice</span>:
+1. hospital /ˈhɑspɪtəl/
+2. school /skul/
+3. park /pɑrk/
+I <span class="vocab-word" data-pos="形容詞" data-ja="本当に" tabindex="0">really</span><span class="vocab-word" data-pos="動詞" data-ja="楽しんだ（enjoyの過去形）" tabindex="0">enjoyed</span><span class="vocab-word" data-pos="動詞" data-ja="迎えること／一緒にいること（haveの動名詞）" tabindex="0">having</span> you in class today. <span class="vocab-word" data-pos="動詞" data-ja="保つ／続ける" tabindex="0">Keep</span> up the <span class="vocab-word" data-pos="形容詞" data-ja="良い" tabindex="0">good</span> work, and I <span class="vocab-word" data-pos="動詞" data-ja="望む／願う" tabindex="0">hope</span> to <span class="vocab-word" data-pos="動詞" data-ja="会う" tabindex="0">see</span> you again soon!</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！今日のクラスにご出席いただきありがとうございます！ターゲット文を読んだり、地域にあるさまざまな場所を見分けたりするのがとても上手でした。単語と対応する絵を結びつけたり、疑問文を作ったり、適切な肯定文・否定文の答えを返したりすることも非常に良くできました。注意深く聞き、イラストに合った文を正確に選んでくれたことを高く評価します。英語力をさらに伸ばすために、発音と文作りの練習を続けてください。<br>練習する単語：<br>1. hospital /ˈhɑspɪtəl/<br>2. school /skul/<br>3. park /pɑrk/<br>今日は一緒に授業ができて本当に楽しかったです。その調子で頑張ってください。またすぐにお会いできるのを楽しみにしています！</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="6">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson6<br>Who is he?</div>
+          </td>
+          <td class="col-dt">2026/11/27(金)<br>07:45-07:55</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">ROM</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Hello! <span class="vocab-word" data-pos="動詞" data-ja="感謝する" tabindex="0">Thank</span> you so much for <span class="vocab-word" data-pos="動詞" data-ja="参加すること（joinの動名詞）" tabindex="0">joining</span> today&#x27;s class! You <span class="vocab-word" data-pos="動詞" data-ja="した（doの過去形）" tabindex="0">did</span> <span class="vocab-word" data-pos="形容詞" data-ja="とても" tabindex="0">very</span><span class="vocab-word" data-pos="形容詞" data-ja="上手に／良く（副詞的用法）" tabindex="0">well</span> in <span class="vocab-word" data-pos="動詞" data-ja="読むこと（readの動名詞）" tabindex="0">reading</span> the sentences and <span class="vocab-word" data-pos="動詞" data-ja="見分けること／特定すること（identifyの動名詞）" tabindex="0">identifying</span> <span class="vocab-word" data-pos="形容詞" data-ja="さまざまな／異なる" tabindex="0">different</span> family relationships. I <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">was</span><span class="vocab-word" data-pos="形容詞" data-ja="感心した／心を動かされた" tabindex="0">impressed</span> by how accurately you <span class="vocab-word" data-pos="動詞" data-ja="結びつけた（matchの過去形）" tabindex="0">matched</span> the sentences with the <span class="vocab-word" data-pos="形容詞" data-ja="対応する" tabindex="0">corresponding</span> pictures and <span class="vocab-word" data-pos="動詞" data-ja="選んだ（selectの過去形）" tabindex="0">selected</span> the <span class="vocab-word" data-pos="形容詞" data-ja="正しい／正確な" tabindex="0">correct</span> statements based on the family tree. You also <span class="vocab-word" data-pos="動詞" data-ja="示した／発揮した（demonstrateの過去形）" tabindex="0">demonstrated</span> a <span class="vocab-word" data-pos="形容詞" data-ja="良い／十分な" tabindex="0">good</span> understanding of how to <span class="vocab-word" data-pos="動詞" data-ja="尋ねる／質問する" tabindex="0">ask</span> and <span class="vocab-word" data-pos="動詞" data-ja="答える" tabindex="0">answer</span> questions about people <span class="vocab-word" data-pos="動詞" data-ja="使って（useの分詞）" tabindex="0">using</span><span class="vocab-word" data-pos="形容詞" data-ja="完全な" tabindex="0">complete</span> sentences. <span class="vocab-word" data-pos="動詞" data-ja="続ける" tabindex="0">Keep</span><span class="vocab-word" data-pos="動詞" data-ja="練習すること（practiceの動名詞）" tabindex="0">practicing</span> your pronunciation and sentence construction.
+Words to <span class="vocab-word" data-pos="動詞" data-ja="練習する" tabindex="0">practice</span>:
+1. uncle /ˈʌŋkəl/
+2. cousin /ˈkʌzən/
+3. doctor /ˈdɑːktər/
+I <span class="vocab-word" data-pos="動詞" data-ja="楽しんだ（enjoyの過去形）" tabindex="0">enjoyed</span><span class="vocab-word" data-pos="動詞" data-ja="迎えること（haveの動名詞）" tabindex="0">having</span> you in class today. <span class="vocab-word" data-pos="動詞" data-ja="保つ／続ける" tabindex="0">Keep</span> up the <span class="vocab-word" data-pos="形容詞" data-ja="良い" tabindex="0">good</span> work, and I <span class="vocab-word" data-pos="動詞" data-ja="望む／願う" tabindex="0">hope</span> to <span class="vocab-word" data-pos="動詞" data-ja="会う" tabindex="0">see</span> you again soon!</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！今日のクラスにご参加いただきありがとうございます！文を読んだり、さまざまな家族関係を見分けたりするのがとても良くできました。文と対応する絵を正確に結びつけ、家系図に基づいて正しい文を選んだことに感心しました。完全な文を使って人物について質問し、答える方法もしっかり理解できていましたね。発音と文作りの練習を続けてください。<br>練習する単語：<br>1. uncle /ˈʌŋkəl/<br>2. cousin /ˈkʌzən/<br>3. doctor /ˈdɑːktər/<br>今日はクラスで一緒に過ごせて楽しかったです。その調子で頑張ってください。またすぐにお会いできるのを楽しみにしています！</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="7">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson7<br>She is not a farmer.</div>
+          </td>
+          <td class="col-dt">2026/11/28(土)<br>15:00-15:10</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">DAC</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Good <span class="vocab-word" data-pos="形容詞" data-ja="良い／晴れた" tabindex="0">day</span>! You enthusiastically <span class="vocab-word" data-pos="動詞" data-ja="答えた（answerの過去形）" tabindex="0">answered</span> all the activities we <span class="vocab-word" data-pos="動詞" data-ja="行った／持った（haveの過去形）" tabindex="0">had</span>. You <span class="vocab-word" data-pos="動詞" data-ja="〜できる（助動詞）" tabindex="0">can</span><span class="vocab-word" data-pos="動詞" data-ja="使う／活用する" tabindex="0">use</span> the phrases <span class="vocab-word" data-pos="動詞" data-ja="学んだ（learnの過去形・過去分詞）" tabindex="0">learned</span> today in your <span class="vocab-word" data-pos="形容詞" data-ja="日々の／毎日の" tabindex="0">daily</span> conversations so that you <span class="vocab-word" data-pos="動詞" data-ja="〜ないだろう（will notの短縮形）" tabindex="0">won&#x27;t</span><span class="vocab-word" data-pos="動詞" data-ja="忘れる" tabindex="0">forget</span> them. <span class="vocab-word" data-pos="動詞" data-ja="感謝する" tabindex="0">Thank</span> you for <span class="vocab-word" data-pos="動詞" data-ja="来ること（comeの動名詞）" tabindex="0">coming</span> to my class. It <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">was</span><span class="vocab-word" data-pos="形容詞" data-ja="楽しい／面白い" tabindex="0">fun</span><span class="vocab-word" data-pos="動詞" data-ja="教えること（teachの動名詞）" tabindex="0">teaching</span> you. I <span class="vocab-word" data-pos="動詞" data-ja="〜である（be動詞の現在形）" tabindex="0">am</span><span class="vocab-word" data-pos="動詞" data-ja="探す／向ける（lookの進行形）" tabindex="0">looking</span> forward to <span class="vocab-word" data-pos="動詞" data-ja="会うこと（seeの動名詞）" tabindex="0">seeing</span> you <span class="vocab-word" data-pos="形容詞" data-ja="次の" tabindex="0">next</span> time. <span class="vocab-word" data-pos="動詞" data-ja="過ごす／持つ" tabindex="0">Have</span> a <span class="vocab-word" data-pos="形容詞" data-ja="素晴らしい／良い" tabindex="0">great</span> day!</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！行ったすべてのアクティビティに熱心に答えてくれましたね。忘れないように、今日学んだフレーズを日常会話で使ってみてください。私のクラスに来てくれてありがとうございます。教えるのがとても楽しかったです。次回お会いできるのを楽しみにしています。素敵な一日をお過ごしください！</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="8">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson8<br>Is he a scientist?</div>
+          </td>
+          <td class="col-dt">2026/11/29(日)<br>09:45-09:55</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">ARB</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Hello! It <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">was</span> so <span class="vocab-word" data-pos="形容詞" data-ja="素敵な／嬉しい" tabindex="0">nice</span> to <span class="vocab-word" data-pos="動詞" data-ja="会う／出会う" tabindex="0">meet</span> you! <span class="vocab-word" data-pos="動詞" data-ja="感謝する" tabindex="0">Thank</span> you so much for <span class="vocab-word" data-pos="動詞" data-ja="出席すること（attendの動名詞）" tabindex="0">attending</span> the class. You <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">were</span> so <span class="vocab-word" data-pos="形容詞" data-ja="注意深い／熱心に聞く" tabindex="0">attentive</span> and <span class="vocab-word" data-pos="形容詞" data-ja="積極的に参加する" tabindex="0">participative</span>. And you <span class="vocab-word" data-pos="動詞" data-ja="答えた（answerの過去形）" tabindex="0">answered</span> my questions perfectly. <span class="vocab-word" data-pos="形容詞" data-ja="良い／立派な" tabindex="0">Good</span> job! I <span class="vocab-word" data-pos="動詞" data-ja="持った／味わった（haveの過去形）" tabindex="0">had</span> so much <span class="vocab-word" data-pos="形容詞" data-ja="楽しい" tabindex="0">fun</span> with you. <span class="vocab-word" data-pos="動詞" data-ja="望む／願う" tabindex="0">Hope</span> to <span class="vocab-word" data-pos="動詞" data-ja="会う" tabindex="0">see</span> you <span class="vocab-word" data-pos="形容詞" data-ja="次の" tabindex="0">next</span> time!</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！お会いできてとても嬉しかったです！クラスにご出席いただき本当にありがとうございます。とても熱心に話を聞き、積極的に参加してくれましたね。質問にも完璧に答えていました。よく頑張りました！一緒にいてとても楽しかったです。次回お会いできるのを願っています！</div>
+          </td>
+        </tr>
+    
+        <tr data-row-index="9">
+          <td class="col-course">
+            <div class="course-title">【フレーズ】小学英会話 ①【10分版】</div>
+            <div class="lesson-name">Lesson9<br>What is this?</div>
+          </td>
+          <td class="col-dt">2026/11/30(月)<br>07:15-07:25</td>
+          <td class="col-att"><span class="att-badge att-present">出席</span></td>
+          <td class="col-teacher">CAB</td>
+          <td class="col-eval">-----</td>
+          <td class="col-comment">Hello! A <span class="vocab-word" data-pos="形容詞" data-ja="心地よい／爽やかな" tabindex="0">pleasant</span> day to you. You <span class="vocab-word" data-pos="動詞" data-ja="〜だった（be動詞の過去形）" tabindex="0">were</span><span class="vocab-word" data-pos="形容詞" data-ja="〜できる" tabindex="0">able</span> to <span class="vocab-word" data-pos="動詞" data-ja="発音する" tabindex="0">pronounce</span> the words easily, and you <span class="vocab-word" data-pos="動詞" data-ja="答えた（answerの過去形）" tabindex="0">answered</span> my questions with confidence. Please <span class="vocab-word" data-pos="動詞" data-ja="保つ／続ける" tabindex="0">keep</span> it up! However, I <span class="vocab-word" data-pos="動詞" data-ja="持っている／ある" tabindex="0">have</span> a <span class="vocab-word" data-pos="形容詞" data-ja="いくつかの／少数の" tabindex="0">few</span> things for you to <span class="vocab-word" data-pos="動詞" data-ja="練習する" tabindex="0">practice</span> if you <span class="vocab-word" data-pos="動詞" data-ja="持つ／得る" tabindex="0">have</span> the chance:
+▼ <span class="vocab-word" data-pos="動詞" data-ja="覚える／思い出す" tabindex="0">Remember</span> these words from our lesson for today:
+1. ruler /ˈruːlə/
+2. computer /kəmˈpjuːtə/
+3. clock /klɒk/
+I <span class="vocab-word" data-pos="形容詞" data-ja="本当に" tabindex="0">really</span><span class="vocab-word" data-pos="動詞" data-ja="楽しんだ（enjoyの過去形）" tabindex="0">enjoyed</span><span class="vocab-word" data-pos="動詞" data-ja="迎えること（haveの動名詞）" tabindex="0">having</span> you in the class. <span class="vocab-word" data-pos="動詞" data-ja="向ける／探す（lookの現在分詞）" tabindex="0">Looking</span> forward to <span class="vocab-word" data-pos="動詞" data-ja="会うこと（seeの動名詞）" tabindex="0">seeing</span> you <span class="vocab-word" data-pos="形容詞" data-ja="次の" tabindex="0">next</span> time.</td>
+          <td class="col-word-ja" aria-live="polite"><span class="word-placeholder">動詞・形容詞をクリックするとここに単語訳が表示されます</span></td>
+          <td class="col-ja-comment">
+            <button type="button" class="toggle-ja-btn" data-open="false" aria-expanded="false">クリックして日本語訳を表示</button>
+            <div class="ja-comment-text" hidden>こんにちは！爽やかな一日をお過ごしください。単語を無理なく発音でき、自信を持って質問に答えてくれましたね。その調子で続けてください！ただ、機会があれば練習してほしいことがいくつかあります：<br>▼ 今日のレッスンから次の単語を覚えましょう：<br>1. ruler /ˈruːlə/<br>2. computer /kəmˈpjuːtə/<br>3. clock /klɒk/<br>クラスで一緒に過ごせて本当に楽しかったです。次回お会いできるのを楽しみにしています。</div>
+          </td>
+        </tr>
+    
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const table = document.querySelector('.history-table');
+      if (!table) return;
+
+      function selectVocabWord(wordEl) {
+        const row = wordEl.closest('tr');
+        if (!row) return;
+        const wordJaCell = row.querySelector('.col-word-ja');
+        if (!wordJaCell) return;
+
+        row.querySelectorAll('.vocab-word.is-selected').forEach((el) => {
+          el.classList.remove('is-selected');
+        });
+        wordEl.classList.add('is-selected');
+
+        const wordText = wordEl.textContent || '';
+        const pos = wordEl.getAttribute('data-pos') || '';
+        const ja = wordEl.getAttribute('data-ja') || '';
+
+        wordJaCell.innerHTML = '';
+        const card = document.createElement('div');
+        card.className = 'word-detail-card';
+
+        const header = document.createElement('div');
+        header.className = 'word-detail-header';
+
+        const enSpan = document.createElement('span');
+        enSpan.className = 'word-selected-en';
+        enSpan.textContent = wordText;
+
+        const posSpan = document.createElement('span');
+        posSpan.className = 'word-pos-tag pos-' + pos;
+        posSpan.textContent = pos;
+
+        header.appendChild(enSpan);
+        header.appendChild(posSpan);
+
+        const jaDiv = document.createElement('div');
+        jaDiv.className = 'word-ja-meaning';
+        jaDiv.textContent = ja;
+
+        card.appendChild(header);
+        card.appendChild(jaDiv);
+        wordJaCell.appendChild(card);
+      }
+
+      table.addEventListener('click', (event) => {
+        const wordEl = event.target.closest('.vocab-word');
+        if (wordEl && table.contains(wordEl)) {
+          selectVocabWord(wordEl);
+          return;
+        }
+
+        const toggleBtn = event.target.closest('.toggle-ja-btn');
+        if (toggleBtn && table.contains(toggleBtn)) {
+          const cell = toggleBtn.closest('.col-ja-comment');
+          const textDiv = cell ? cell.querySelector('.ja-comment-text') : null;
+          if (!textDiv) return;
+          const isOpen = toggleBtn.getAttribute('data-open') === 'true';
+          if (isOpen) {
+            textDiv.hidden = true;
+            toggleBtn.setAttribute('data-open', 'false');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.textContent = 'クリックして日本語訳を表示';
+          } else {
+            textDiv.hidden = false;
+            toggleBtn.setAttribute('data-open', 'true');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            toggleBtn.textContent = 'クリックして日本語訳を隠す';
+          }
+        }
+      });
+
+      table.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          const wordEl = event.target.closest('.vocab-word');
+          if (wordEl && table.contains(wordEl)) {
+            event.preventDefault();
+            selectVocabWord(wordEl);
+          }
+        }
+      });
+
+      const showAllBtn = document.getElementById('showAllJaBtn');
+      const hideAllBtn = document.getElementById('hideAllJaBtn');
+
+      if (showAllBtn) {
+        showAllBtn.addEventListener('click', () => {
+          table.querySelectorAll('.col-ja-comment').forEach((cell) => {
+            const btn = cell.querySelector('.toggle-ja-btn');
+            const div = cell.querySelector('.ja-comment-text');
+            if (btn && div) {
+              div.hidden = false;
+              btn.setAttribute('data-open', 'true');
+              btn.setAttribute('aria-expanded', 'true');
+              btn.textContent = 'クリックして日本語訳を隠す';
+            }
+          });
+        });
+      }
+
+      if (hideAllBtn) {
+        hideAllBtn.addEventListener('click', () => {
+          table.querySelectorAll('.col-ja-comment').forEach((cell) => {
+            const btn = cell.querySelector('.toggle-ja-btn');
+            const div = cell.querySelector('.ja-comment-text');
+            if (btn && div) {
+              div.hidden = true;
+              btn.setAttribute('data-open', 'false');
+              btn.setAttribute('aria-expanded', 'false');
+              btn.textContent = 'クリックして日本語訳を表示';
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

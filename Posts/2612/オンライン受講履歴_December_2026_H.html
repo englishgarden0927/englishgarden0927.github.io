@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>オンライン英会話受講履歴_H（December 2026）</title>
 <style>
   :root {
@@ -74,7 +75,7 @@
     padding: 1px 6px; border-radius: 999px; margin-right: 4px;
   }
   .ja-text { margin-top: 8px; color: #334155; font-size: 0.88rem; }
-  #vocab-study-section {
+  <a href="../../index.html?tag=vocab" class="article-tag">#vocab</a>-study-section {
     margin-top: 32px;
     background: var(--card);
     border: 1px solid var(--border);
@@ -104,76 +105,88 @@
   .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
   .quiz-feedback { font-weight: 700; min-height: 1.6em; }
 </style>
-</head>
-<body>
+<style>
+        .back-link {
+            display: inline-block;
+            margin: 20px 0 10px 20px;
+            color: #666;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+            font-family: ui-sans-serif, -apple-system, sans-serif;
+        }
+        .back-link:hover { color: #000; }
+        a.article-tag {
+            color: #0969da;
+            background: #eef2f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+    </style></head>
+<body><a class="back-link" href="../../index.html">← ログ一覧に戻る</a>
 <div class="container">
-  <h1 class="page-title">オンライン英会話受講履歴_H（December 2026）</h1>
-  <p class="tags">#受講履歴 #H</p>
-
-  <div class="toolbar">
-    <button type="button" onclick="setAllJa(true)">日本語訳をすべて表示</button>
-    <button type="button" onclick="setAllJa(false)">日本語訳をすべて隠す</button>
-  </div>
-
-  <h2>【英会話】</h2>
-  <div class="table-wrap">
-    <table id="history-table">
-      <thead>
-        <tr>
-          <th>レッスン名</th>
-          <th>予約日時</th>
-          <th>出欠</th>
-          <th>講師</th>
-          <th>評価</th>
-          <th>講師コメント</th>
-          <th>単語訳</th>
-          <th>講師コメント（日本語訳）</th>
-        </tr>
-      </thead>
-      <tbody>
-        
-      </tbody>
-    </table>
-  </div>
-
-  <section id="vocab-study-section">
-    <h2>単語学習（フラッシュカード &amp; ミックスクイズ）</h2>
-    <div class="study-tabs">
-      <button type="button" class="tab-btn active" data-pos="all" onclick="setPosFilter('all', this)">すべて</button>
-      <button type="button" class="tab-btn" data-pos="動詞" onclick="setPosFilter('動詞', this)">動詞</button>
-      <button type="button" class="tab-btn" data-pos="形容詞" onclick="setPosFilter('形容詞', this)">形容詞</button>
-    </div>
-    <div class="study-modes">
-      <button type="button" class="mode-btn active" data-mode="en-ja" onclick="setDisplayMode('en-ja', this)">英→日</button>
-      <button type="button" class="mode-btn" data-mode="ja-en" onclick="setDisplayMode('ja-en', this)">日→英</button>
-      <button type="button" class="mode-btn" data-mode="en-only" onclick="setDisplayMode('en-only', this)">英のみ</button>
-      <button type="button" class="mode-btn" data-mode="ja-only" onclick="setDisplayMode('ja-only', this)">日のみ</button>
-    </div>
-
-    <div id="fc-status" style="margin-bottom:8px;color:#475569;font-size:0.9rem;"></div>
-    <div id="flashcard-box" class="flashcard-box" onclick="flipCard()"></div>
-    <div class="toolbar">
-      <button type="button" onclick="prevCard()">前へ</button>
-      <button type="button" onclick="nextCard()">次へ</button>
-      <button type="button" onclick="shuffleDeck()">シャッフル</button>
-      <button type="button" class="primary" onclick="markMastered()">覚えた！</button>
-      <button type="button" onclick="refreshMastered()">リフレッシュ</button>
-    </div>
-
-    <div class="quiz-box">
-      <h3>ミックスクイズ（動詞・形容詞一緒）</h3>
-      <div class="toolbar">
-        <button type="button" id="q-dir-btn" onclick="toggleQuizDir()">出題：英 → 日</button>
-        <button type="button" onclick="restartQuiz()">リセット</button>
-      </div>
-      <div id="quiz-score" style="font-size:0.9rem;color:#475569;"></div>
-      <div id="quiz-question" style="font-size:1.15rem;font-weight:700;margin:10px 0;"></div>
-      <div id="quiz-options" class="quiz-options"></div>
-      <div id="quiz-feedback" class="quiz-feedback"></div>
-    </div>
-  </section>
+<h1 class="page-title">オンライン英会話受講履歴_H（December 2026）</h1>
+<p class="tags"><a href="../../index.html?tag=受講履歴" class="article-tag">#受講履歴</a> <a href="../../index.html?tag=H" class="article-tag">#H</a></p>
+<div class="toolbar">
+<button onclick="setAllJa(true)" type="button">日本語訳をすべて表示</button>
+<button onclick="setAllJa(false)" type="button">日本語訳をすべて隠す</button>
 </div>
-
+<h2>【英会話】</h2>
+<div class="table-wrap">
+<table id="history-table">
+<thead>
+<tr>
+<th>レッスン名</th>
+<th>予約日時</th>
+<th>出欠</th>
+<th>講師</th>
+<th>評価</th>
+<th>講師コメント</th>
+<th>単語訳</th>
+<th>講師コメント（日本語訳）</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+<section id="vocab-study-section">
+<h2>単語学習（フラッシュカード &amp; ミックスクイズ）</h2>
+<div class="study-tabs">
+<button class="tab-btn active" data-pos="all" onclick="setPosFilter('all', this)" type="button">すべて</button>
+<button class="tab-btn" data-pos="動詞" onclick="setPosFilter('動詞', this)" type="button">動詞</button>
+<button class="tab-btn" data-pos="形容詞" onclick="setPosFilter('形容詞', this)" type="button">形容詞</button>
+</div>
+<div class="study-modes">
+<button class="mode-btn active" data-mode="en-ja" onclick="setDisplayMode('en-ja', this)" type="button">英→日</button>
+<button class="mode-btn" data-mode="ja-en" onclick="setDisplayMode('ja-en', this)" type="button">日→英</button>
+<button class="mode-btn" data-mode="en-only" onclick="setDisplayMode('en-only', this)" type="button">英のみ</button>
+<button class="mode-btn" data-mode="ja-only" onclick="setDisplayMode('ja-only', this)" type="button">日のみ</button>
+</div>
+<div id="fc-status" style="margin-bottom:8px;color:#475569;font-size:0.9rem;"></div>
+<div class="flashcard-box" id="flashcard-box" onclick="flipCard()"></div>
+<div class="toolbar">
+<button onclick="prevCard()" type="button">前へ</button>
+<button onclick="nextCard()" type="button">次へ</button>
+<button onclick="shuffleDeck()" type="button">シャッフル</button>
+<button class="primary" onclick="markMastered()" type="button">覚えた！</button>
+<button onclick="refreshMastered()" type="button">リフレッシュ</button>
+</div>
+<div class="quiz-box">
+<h3>ミックスクイズ（動詞・形容詞一緒）</h3>
+<div class="toolbar">
+<button id="q-dir-btn" onclick="toggleQuizDir()" type="button">出題：英 → 日</button>
+<button onclick="restartQuiz()" type="button">リセット</button>
+</div>
+<div id="quiz-score" style="font-size:0.9rem;color:#475569;"></div>
+<div id="quiz-question" style="font-size:1.15rem;font-weight:700;margin:10px 0;"></div>
+<div class="quiz-options" id="quiz-options"></div>
+<div class="quiz-feedback" id="quiz-feedback"></div>
+</div>
+</section>
+</div>
 <script>
 function handleVocabSelect(el) {
   const tr = el.closest('tr');

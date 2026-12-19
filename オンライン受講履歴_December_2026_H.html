@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オンライン英会話受講履歴_H（December 2026）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --verb-bg: #dbeafe;
+    --verb-fg: #1d4ed8;
+    --adj-bg: #fef3c7;
+    --adj-fg: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1440px; margin: 0 auto; }
+  h1.page-title { margin: 0 0 6px; font-size: 1.6rem; }
+  .tags { margin: 0 0 18px; color: var(--muted); font-weight: 600; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+  button:hover { background: #f1f5f9; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 1120px; }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    vertical-align: top;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  th { background: #f1f5f9; font-weight: 700; position: sticky; top: 0; }
+  .vocab-word {
+    border-bottom: 1.5px dotted var(--accent);
+    padding: 0 2px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .vocab-word:hover, .vocab-word:focus { outline: 2px solid var(--accent); background: var(--accent-soft); }
+  .vocab-word.selected-word { background: #fde68a; border-bottom-style: solid; font-weight: 700; }
+  .word-ja-placeholder { color: var(--muted); font-size: 0.82rem; }
+  .word-ja-badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    padding: 1px 6px; border-radius: 999px; margin-right: 4px;
+  }
+  .ja-text { margin-top: 8px; color: #334155; font-size: 0.88rem; }
+  #vocab-study-section {
+    margin-top: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .study-tabs, .study-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab-btn.active, .mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .flashcard-box {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 20px;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    background: #fcfdff;
+    margin-bottom: 14px;
+  }
+  .fc-pos { font-size: 0.8rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .fc-main { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+  .fc-sub { font-size: 0.95rem; color: var(--muted); max-width: 720px; }
+  .quiz-box { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .quiz-feedback { font-weight: 700; min-height: 1.6em; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 class="page-title">オンライン英会話受講履歴_H（December 2026）</h1>
+  <p class="tags">#受講履歴 #H</p>
+
+  <div class="toolbar">
+    <button type="button" onclick="setAllJa(true)">日本語訳をすべて表示</button>
+    <button type="button" onclick="setAllJa(false)">日本語訳をすべて隠す</button>
+  </div>
+
+  <h2>【英会話】</h2>
+  <div class="table-wrap">
+    <table id="history-table">
+      <thead>
+        <tr>
+          <th>レッスン名</th>
+          <th>予約日時</th>
+          <th>出欠</th>
+          <th>講師</th>
+          <th>評価</th>
+          <th>講師コメント</th>
+          <th>単語訳</th>
+          <th>講師コメント（日本語訳）</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <section id="vocab-study-section">
+    <h2>単語学習（フラッシュカード &amp; ミックスクイズ）</h2>
+    <div class="study-tabs">
+      <button type="button" class="tab-btn active" data-pos="all" onclick="setPosFilter('all', this)">すべて</button>
+      <button type="button" class="tab-btn" data-pos="動詞" onclick="setPosFilter('動詞', this)">動詞</button>
+      <button type="button" class="tab-btn" data-pos="形容詞" onclick="setPosFilter('形容詞', this)">形容詞</button>
+    </div>
+    <div class="study-modes">
+      <button type="button" class="mode-btn active" data-mode="en-ja" onclick="setDisplayMode('en-ja', this)">英→日</button>
+      <button type="button" class="mode-btn" data-mode="ja-en" onclick="setDisplayMode('ja-en', this)">日→英</button>
+      <button type="button" class="mode-btn" data-mode="en-only" onclick="setDisplayMode('en-only', this)">英のみ</button>
+      <button type="button" class="mode-btn" data-mode="ja-only" onclick="setDisplayMode('ja-only', this)">日のみ</button>
+    </div>
+
+    <div id="fc-status" style="margin-bottom:8px;color:#475569;font-size:0.9rem;"></div>
+    <div id="flashcard-box" class="flashcard-box" onclick="flipCard()"></div>
+    <div class="toolbar">
+      <button type="button" onclick="prevCard()">前へ</button>
+      <button type="button" onclick="nextCard()">次へ</button>
+      <button type="button" onclick="shuffleDeck()">シャッフル</button>
+      <button type="button" class="primary" onclick="markMastered()">覚えた！</button>
+      <button type="button" onclick="refreshMastered()">リフレッシュ</button>
+    </div>
+
+    <div class="quiz-box">
+      <h3>ミックスクイズ（動詞・形容詞一緒）</h3>
+      <div class="toolbar">
+        <button type="button" id="q-dir-btn" onclick="toggleQuizDir()">出題：英 → 日</button>
+        <button type="button" onclick="restartQuiz()">リセット</button>
+      </div>
+      <div id="quiz-score" style="font-size:0.9rem;color:#475569;"></div>
+      <div id="quiz-question" style="font-size:1.15rem;font-weight:700;margin:10px 0;"></div>
+      <div id="quiz-options" class="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+function handleVocabSelect(el) {
+  const tr = el.closest('tr');
+  tr.querySelectorAll('.vocab-word').forEach(w => w.classList.remove('selected-word'));
+  el.classList.add('selected-word');
+  const cell = tr.querySelector('.col-word-ja');
+  const pos = el.dataset.pos;
+  const ja = el.dataset.ja;
+  const badgeStyle = pos === '形容詞' ? 'background:#fef3c7;color:#b45309;' : 'background:#dbeafe;color:#1d4ed8;';
+  cell.innerHTML = `<span class="word-ja-badge" style="${badgeStyle}">${pos}</span><strong>${el.textContent}</strong><div style="margin-top:4px;">${ja}</div>`;
+}
+
+document.querySelectorAll('.vocab-word').forEach(el => {
+  el.addEventListener('click', () => handleVocabSelect(el));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleVocabSelect(el);
+    }
+  });
+});
+
+function toggleRowJa(btn) {
+  const box = btn.nextElementSibling;
+  const isHidden = box.hasAttribute('hidden');
+  if (isHidden) {
+    box.removeAttribute('hidden');
+    btn.textContent = 'クリックして日本語訳を隠す';
+  } else {
+    box.setAttribute('hidden', '');
+    btn.textContent = 'クリックして日本語訳を表示';
+  }
+}
+
+function setAllJa(show) {
+  document.querySelectorAll('.col-comment-ja').forEach(cell => {
+    const btn = cell.querySelector('.toggle-ja-btn');
+    const box = cell.querySelector('.ja-text');
+    if (show) {
+      box.removeAttribute('hidden');
+      btn.textContent = 'クリックして日本語訳を隠す';
+    } else {
+      box.setAttribute('hidden', '');
+      btn.textContent = 'クリックして日本語訳を表示';
+    }
+  });
+}
+
+// Collect vocab items
+const rawItems = [];
+const seen = new Set();
+document.querySelectorAll('#history-table tbody tr').forEach(tr => {
+  const ctx = (tr.querySelector('.col-comment')?.textContent || '').trim();
+  tr.querySelectorAll('.vocab-word[data-pos][data-ja]').forEach(el => {
+    const word = el.textContent.trim();
+    const pos = el.dataset.pos;
+    const ja = el.dataset.ja;
+    const key = `${pos}|${word.toLowerCase()}|${ja}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      rawItems.push({ id: key, word, pos, ja, ctx });
+    }
+  });
+});
+
+let posFilter = 'all';
+let displayMode = 'en-ja';
+let flipped = false;
+let cardIdx = 0;
+let mastered = new Set();
+let deckOrder = rawItems.map((_, i) => i);
+
+function getFilteredDeck() {
+  return deckOrder
+    .map(i => rawItems[i])
+    .filter(item => item && (posFilter === 'all' || item.pos === posFilter) && !mastered.has(item.id));
+}
+
+function setPosFilter(pos, btn) {
+  posFilter = pos;
+  flipped = false;
+  cardIdx = 0;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCard();
+}
+
+function setDisplayMode(mode, btn) {
+  displayMode = mode;
+  flipped = false;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCard();
+}
+
+function renderCard() {
+  const deck = getFilteredDeck();
+  const box = document.getElementById('flashcard-box');
+  const status = document.getElementById('fc-status');
+  const totalInPos = rawItems.filter(i => posFilter === 'all' || i.pos === posFilter).length;
+  status.textContent = `表示中: ${deck.length} / ${totalInPos} 枚（覚えた: ${mastered.size} 枚）`;
+
+  if (!deck.length) {
+    box.innerHTML = `<div class="fc-main">この条件のカードはすべて完了しました！</div><div class="fc-sub">「リフレッシュ」で元に戻せます。</div>`;
+    return;
+  }
+  if (cardIdx >= deck.length) cardIdx = 0;
+  const item = deck[cardIdx];
+  const badgeStyle = item.pos === '形容詞' ? 'background:#fef3c7;color:#b45309;' : 'background:#dbeafe;color:#1d4ed8;';
+
+  let mainText = '';
+  let subText = '';
+  if (displayMode === 'en-ja') {
+    mainText = flipped ? item.ja : item.word;
+    subText = flipped ? `英語: ${item.word} ／ 文脈: ${item.ctx}` : 'クリックして日本語訳と文脈を表示';
+  } else if (displayMode === 'ja-en') {
+    mainText = flipped ? item.word : item.ja;
+    subText = flipped ? `日本語: ${item.ja} ／ 文脈: ${item.ctx}` : 'クリックして英語と文脈を表示';
+  } else if (displayMode === 'en-only') {
+    mainText = item.word;
+    subText = flipped ? `文脈: ${item.ctx}` : 'クリックして文脈を表示';
+  } else {
+    mainText = item.ja;
+    subText = flipped ? `文脈: ${item.ctx}` : 'クリックして文脈を表示';
+  }
+
+  box.innerHTML = `<span class="fc-pos" style="${badgeStyle}">${item.pos}</span><div class="fc-main">${mainText}</div><div class="fc-sub">${subText}</div>`;
+}
+
+function flipCard() { flipped = !flipped; renderCard(); }
+function nextCard() {
+  const deck = getFilteredDeck();
+  if (!deck.length) return;
+  flipped = false;
+  cardIdx = (cardIdx + 1) % deck.length;
+  renderCard();
+}
+function prevCard() {
+  const deck = getFilteredDeck();
+  if (!deck.length) return;
+  flipped = false;
+  cardIdx = (cardIdx - 1 + deck.length) % deck.length;
+  renderCard();
+}
+function shuffleDeck() {
+  for (let i = deckOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deckOrder[i], deckOrder[j]] = [deckOrder[j], deckOrder[i]];
+  }
+  flipped = false;
+  cardIdx = 0;
+  renderCard();
+}
+function markMastered() {
+  const deck = getFilteredDeck();
+  if (!deck.length) return;
+  mastered.add(deck[cardIdx].id);
+  flipped = false;
+  renderCard();
+}
+function refreshMastered() {
+  mastered.clear();
+  flipped = false;
+  cardIdx = 0;
+  renderCard();
+}
+
+// Mixed Quiz
+let quizDir = 'en-ja';
+let quizScore = 0;
+let quizTotal = 0;
+let currentQ = null;
+
+function toggleQuizDir() {
+  quizDir = quizDir === 'en-ja' ? 'ja-en' : 'en-ja';
+  document.getElementById('q-dir-btn').textContent = quizDir === 'en-ja' ? '出題：英 → 日' : '出題：日 → 英';
+  nextQuizQuestion();
+}
+
+function restartQuiz() {
+  quizScore = 0;
+  quizTotal = 0;
+  nextQuizQuestion();
+}
+
+function nextQuizQuestion() {
+  const fb = document.getElementById('quiz-feedback');
+  fb.textContent = '';
+  document.getElementById('quiz-score').textContent = `スコア: ${quizScore} / ${quizTotal}`;
+  if (rawItems.length < 2) return;
+  const target = rawItems[Math.floor(Math.random() * rawItems.length)];
+  const choices = [target];
+  const pool = rawItems.filter(x => x.id !== target.id).sort(() => Math.random() - 0.5);
+  for (let i = 0; i < Math.min(3, pool.length); i++) choices.push(pool[i]);
+  choices.sort(() => Math.random() - 0.5);
+  currentQ = target;
+
+  document.getElementById('quiz-question').textContent =
+    quizDir === 'en-ja' ? `[${target.pos}] ${target.word}` : `[${target.pos}] ${target.ja}`;
+
+  const optBox = document.getElementById('quiz-options');
+  optBox.innerHTML = '';
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = quizDir === 'en-ja' ? c.ja : c.word;
+    btn.onclick = () => {
+      quizTotal++;
+      if (c.id === target.id) {
+        quizScore++;
+        fb.style.color = '#15803d';
+        fb.textContent = `正解！ (${target.word} = ${target.ja})`;
+      } else {
+        fb.style.color = '#b91c1c';
+        fb.textContent = `不正解。正解は「${quizDir === 'en-ja' ? target.ja : target.word}」`;
+      }
+      document.getElementById('quiz-score').textContent = `スコア: ${quizScore} / ${quizTotal}`;
+      setTimeout(nextQuizQuestion, 900);
+    };
+    optBox.appendChild(btn);
+  });
+}
+
+renderCard();
+nextQuizQuestion();
+</script>
+</body>
+</html>
